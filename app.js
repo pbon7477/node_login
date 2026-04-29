@@ -29,7 +29,9 @@ dotenv.config({path:'./env/.env'});
 //RUTAS
 app.use('/', require('./routes/router.js'));
 
-//404 global
+
+
+//middleware 404 global
 app.use((req,res)=>{
     res.status(404).json({error:'Ruta no encontrada'});
     return;
