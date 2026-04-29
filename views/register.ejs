@@ -11,6 +11,13 @@
 <body>
     
     <div class="container">
+
+        <div class="row">
+            <div class="col-md-12 text-center">
+               <h1>#sis008</h1>
+            </div>
+        </div>
+
         <div class="row">
             <div class="col-md-6 shadow-lg p-3 mx-auto mb-5 mt-3">
 
@@ -36,15 +43,23 @@
                             </div>
 
                             <div class="mb-3">
-                                <label for="pass">Password</label>
-                                <input type="password" class="form-control form-control-sm" name="pass" id="pass">
+                                <label for="pass1">Password</label>
+                                <input type="password" class="form-control form-control-sm" name="pass1" id="pass1">
+                            </div>
+                            <div class="mb-3">
+                                <label for="pass2">Password</label>
+                                <input type="password" class="form-control form-control-sm" name="pass2" id="pass2">
                             </div>
 
                         </div>
 
                     <div class="card-footer bg-transparent border-primary">
-                        <a href="/" type="button" class="btn btn-secondary">Cancelar</a>
-                        <button class="btn btn-primary" type="submit">Registrarse</button>
+                        <div class="d-flex gap-2  justify-content-end">
+                            <span>
+                                <a href="/login" type="button" class="btn btn-secondary">Cancelar</a>
+                            </span>
+                            <button class="btn btn-primary" type="submit">Registrarse</button>
+                        </div>
                         
                     </div>
                 </form>
@@ -54,6 +69,9 @@
             </div>
         </div>
     </div>
+
+
+    
 
 </body>
 </html>
