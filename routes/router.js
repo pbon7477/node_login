@@ -1,6 +1,8 @@
 const express = require('express');
 const router = express.Router();
 
+const AuthController = require('../controller/AuthController.js');
+
 
 router.get('/',(req,res)=>{
     res.render('index');
@@ -17,6 +19,8 @@ router.get('/register',(req,res)=>{
     res.render('register');
     return;
 });
+
+router.post('/register', AuthController.register);
 
 
 router.get('/test',(req,res)=>{
