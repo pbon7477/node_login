@@ -23,7 +23,7 @@ app.use( express.json() );
 dotenv.config({path:'./env/.env'});
 
 //Para poder trabajar con cookies
-//app.use(cookieParser);
+app.use(cookieParser());
 
 
 //RUTAS

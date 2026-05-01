@@ -4,7 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login III</title>
+    <link rel="shortcut icon" href="images/start_blue.png" type="image/x-icon">
     <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/sweetalert2.min.css">
     
 
 </head>
@@ -25,7 +27,7 @@
                     <div class="card-header bg-primary text-white">Registrarse</div>
 
                     <div class="card-body text-primary">
-                        <form action="/register" method="post">
+                        <form  id="form_register" method="post">
 
                             <div class="mb-3">
                                 <label for="name">Nombre completo</label>
@@ -44,11 +46,11 @@
 
                             <div class="mb-3">
                                 <label for="pass1">Password</label>
-                                <input type="password" class="form-control form-control-sm" name="pass1" id="pass1">
+                                <input type="password" class="form-control form-control-sm" name="pass1" id="pass1" value='123456'>
                             </div>
                             <div class="mb-3">
                                 <label for="pass2">Confirmar Password</label>
-                                <input type="password" class="form-control form-control-sm" name="pass2" id="pass2">
+                                <input type="password" class="form-control form-control-sm" name="pass2" id="pass2" value='123456'>
                             </div>
 
                         </div>
@@ -71,6 +73,66 @@
     </div>
 
 
+
+    <script src="js/sweetalert2.all.min.js"></script>
+
+    <script>
+        let form_register = document.querySelector('#form_register');
+        form_register.addEventListener('submit',(e)=>{
+            e.preventDefault();
+
+            const name = document.querySelector('#name').value.trim() ?? '';
+            const user = document.querySelector('#user').value.trim() ?? '';
+            const email = document.querySelector('#email').value.trim() ?? '';
+            const pass1 = document.querySelector('#pass1').value.trim() ?? '';
+            const pass2 = document.querySelector('#pass2').value.trim() ?? '';
+
+            
+
+            if(name == '' || user == '' || email == '' || pass1 == ''|| pass2 == ''){
+                Swal.fire({
+                    title:"Advertencia",
+                    text:"Debe llenar todos los campos.",
+                    icon:'warning',
+                    showConfirmButton:true,
+                    confirmButtonText:'Aceptar'
+                });
+                return;
+            }
+
+            if(pass1 !== pass2){
+                Swal.fire({
+                    title:"Advertencia",
+                    text:"Los password deben ser iguales.",
+                    icon:'warning',
+                    showConfirmButton:true,
+                    confirmButtonText:'Aceptar'
+                });
+                return;
+            }
+
+            console.log({name,user,email,pass1,pass2});
+
+            fetch('/register',{
+                method:'POST',
+                headers:{'Content-Type':'application/json'},
+                body:JSON.stringify({name,user,email,pass1,pass2})
+            })
+            .then((response)=>response.json())
+            .then((res)=>{
+                if(res.status == 'success'){
+                    Swal.fire({
+                        text:'Registro exitoso',
+                        showConfirmButton:false,
+                        icon:'success',
+                        timer:1500,
+                    }).then(()=>{
+                        window.location = res.ruta;
+                    });
+                }
+            })
+        })
+    </script>
     
 
 </body>

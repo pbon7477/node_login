@@ -10,9 +10,11 @@ router.get('/',(req,res)=>{
 });
 
 router.get('/login',(req,res)=>{
-    res.render('login');
+    res.render('login',{alert:false});
     return;
 });
+
+router.post('/login', AuthController.login);
 
 
 router.get('/register',(req,res)=>{
@@ -21,6 +23,7 @@ router.get('/register',(req,res)=>{
 });
 
 router.post('/register', AuthController.register);
+
 
 
 router.get('/test',(req,res)=>{

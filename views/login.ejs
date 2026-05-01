@@ -12,6 +12,7 @@
 <link href="/css/bootstrap.min.css" rel="stylesheet">
 <link href="/css/sign-in.css" rel="stylesheet">
 <link href="/css/style.css" rel="stylesheet">
+<link href="/css/sweetalert2.min.css" rel="stylesheet">
 
   </head>
 
@@ -34,11 +35,11 @@
     </div>
 
     <div class="form-floating">
-      <input type="text" class="form-control form-control-sm" id="user" name="user" placeholder="usuario">
-      <label for="pass">Usuario</label>
+      <input type="text" class="form-control " id="user" name="user" placeholder="usuario">
+      <label for="user">Usuario</label>
     </div>
     <div class="form-floating">
-      <input type="password" class="form-control form-control-sm" id="pass" name="pass" placeholder="Password">
+      <input type="password" class="form-control " id="pass" name="pass" placeholder="Password">
       <label for="pass">Password</label>
     </div>
 
@@ -61,5 +62,23 @@
 
     </div>
 
+    <script src="js/sweetalert2.all.min.js"></script>
+    <% if(alert) { %>
+      <script>
+        Swal.fire({
+          title: '<%= alertTitle; %>',
+          text: '<%= alertText; %>',
+          icon: '<%= alertIcon; %>',
+          showConfirmButton: <%= alertConfirmButton; %>,
+          confirmButtonText: '<%= alertConfirmButtonText; %>',
+          timer: <%= timer; %>
+        })
+        .then(()=>{
+          window.location = '/<%= ruta; %>'
+        })
+
+
+      </script>
+    <% } %>
   </body>
 </html>
