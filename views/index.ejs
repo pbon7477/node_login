@@ -1,11 +1,9 @@
 <!doctype html>
 <html lang="en" data-bs-theme="auto">
   <head>
-
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="" />
-    
 
     <title>Login 2.3.0</title>
 
@@ -92,13 +90,10 @@
       }
     </style>
 
-  
     <!-- Custom styles for this template -->
     <link href="css/dashboard.css" rel="stylesheet" />
   </head>
   <body>
-
-
     <svg xmlns="http://www.w3.org/2000/svg" class="d-none">
       <symbol id="calendar3" viewBox="0 0 16 16">
         <path
@@ -189,7 +184,8 @@
       </symbol>
     </svg>
 
-    <header  class="navbar sticky-top bg-secondary flex-md-nowrap p-0 shadow"
+    <header
+      class="navbar sticky-top bg-secondary flex-md-nowrap p-0 shadow"
       data-bs-theme="dark"
     >
       <a
@@ -239,9 +235,6 @@
 
     <div class="container-fluid">
       <div class="row">
-
-
-
         <div
           class="sidebar border border-right col-md-3 col-lg-2 p-0 bg-body-tertiary"
         >
@@ -264,8 +257,7 @@
               ></button>
             </div>
 
-
-    <!--     //sidebar -->
+            <!--     //sidebar -->
             <div
               class="offcanvas-body d-md-flex flex-column p-0 pt-lg-3 overflow-y-auto"
             >
@@ -371,15 +363,21 @@
                   </a>
                 </li>
                 <li class="nav-item">
-                  <a class="nav-link d-flex align-items-center gap-2" href="/login">
+                  <a
+                    class="nav-link d-flex align-items-center gap-2"
+                    href="/logout"
+                  >
                     <svg class="bi"><use xlink:href="#door-closed" /></svg>
-                    Sign out
+                    Log out
                   </a>
                 </li>
-                
+
                 <li class="nav-item">
-                  <small class="nav-link d-flex align-items-center gap-2" id="hora_ingreso" href="#">
-                    
+                  <small
+                    class="nav-link d-flex align-items-center gap-2"
+                    id="hora_ingreso"
+                    href="#"
+                  >
                     Hora de ingreso:
                   </small>
                 </li>
@@ -393,6 +391,12 @@
             class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom"
           >
             <h1 class="h2">Dashboard</h1>
+            
+          <% if(user) { %>
+            <p>Bienvenido: <%= user.name; %></p>
+
+          <%}%>
+
             <div class="btn-toolbar mb-2 mb-md-0">
               <div class="btn-group me-2">
                 <button type="button" class="btn btn-sm btn-outline-secondary">
@@ -411,9 +415,6 @@
               </button>
             </div>
           </div>
-
-
-
 
           <div class="alert alert-info">
             <h5 class="">Modulo de Usuarios</h5>

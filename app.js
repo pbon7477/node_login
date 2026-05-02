@@ -39,5 +39,14 @@ app.use((req,res)=>{
 
 
 
+//Para que borre el cache despues de  realizar un logout
+app.use((req, res, next)=>{
+    if(!req.user){
+        res.header('Cache-Control','private, no-cache, no-store, must-revalidate');
+        next();
+    }
+});
+
+
 
 app.listen(3000, ()=>console.log('//Servidor corriendo en: http://localhost:3000/'));

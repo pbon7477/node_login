@@ -42,13 +42,6 @@ exports.register = async (req, res) => {
   }
 };
 
-
-
-
-
-
-
-
 exports.login = async (req, res) => {
   try {
     const user = req.body.user;
@@ -123,4 +116,47 @@ exports.login = async (req, res) => {
   } catch (error) {
     console.log(error);
   }
+};
+
+
+exports.isAuthenticate = async (req, res, next) => {
+
+  if (req.cookies.jwt) {
+    
+    try {
+      const decodificada = await promisify(jwt.verify)(
+        req.cookies.jwt,
+        process.env.JWT_SECRET,
+      );
+
+      conexion.query(
+        `SELECT * FROM users WHERE id = ?`,
+        [decodificada.id],
+        (error, results) => {
+          if (!results) {
+            return next();
+          }
+
+          req.user = results[0];
+          return next();
+        });
+
+    } catch (error) {
+      console.log('Error: ' + error);
+      next();
+    }
+
+
+  } else {
+    res.redirect("/login");
+    return;
+  }
+
+};
+
+
+
+exports.logout = (req, res) => {
+  res.clearCookie("jwt");
+  return res.redirect("/");  
 };
